@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elon Musk - Visionary Innovator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --dark: #0a0a0f;
+            --darker: #05050a;
+            --accent: #3b82f6;
+            --accent-glow: #60a5fa;
+            --accent2: #8b5cf6;
+            --accent3: #06b6d4;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --border: rgba(59, 130, 246, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Starfield background */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .stars canvas { width: 100%; height: 100%; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, rgba(139,92,246,0.06) 40%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse-glow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(59,130,246,0.1);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-glow);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #60a5fa 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator .arrow {
+            width: 24px; height: 24px;
+            border-right: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-item {
+            background: var(--darker);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-glow);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 0.5rem;
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--accent-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(59,130,246,0.08);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        /* Company Cards */
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .company-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .company-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .company-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59,130,246,0.3);
+            box-shadow: 0 20px 60px rgba(59,130,246,0.1);
+        }
+
+        .company-card:hover::before { opacity: 1; }
+
+        .company-icon {
+            width: 60px; height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .company-card .role {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .company-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .company-card .achievements {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .achievement-tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(59,130,246,0.08);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Tesla icon */
+        .icon-tesla { background: linear-gradient(135deg, #e31937, #cc0000); }
+        .icon-spacex { background: linear-gradient(135deg, #005288, #003f6b); }
+        .icon-neuralink { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .icon-xai { background: linear-gradient(135deg, #1d9bf0, #0d8bd9); }
+        .icon-boring { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .icon-starlink { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, var(--accent), var(--accent2), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: rgba(59,130,246,0.3);
+            box-shadow: 0 10px 40px rgba(59,130,246,0.08);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px; height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--darker);
+            box-shadow: 0 0 20px rgba(59,130,246,0.5);
+            z-index: 2;
+        }
+
+        .timeline-year {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Milestones 2024-2026 */
+        .milestones-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .milestone-column h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-glow);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .milestone-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .milestone-item:hover {
+            border-color: rgba(59,130,246,0.3);
+            transform: translateX(5px);
+        }
+
+        .milestone-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .milestone-item p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .milestone-item .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag-spacex { background: rgba(0,82,136,0.3); color: #60a5fa; }
+        .tag-tesla { background: rgba(227,25,55,0.2); color: #f87171; }
+        .tag-neuralink { background: rgba(139,92,246,0.2); color: #a78bfa; }
+        .tag-xai { background: rgba(29,155,240,0.2); color: #38bdf8; }
+
+        /* Quote */
+        .quote-section {
+            background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(139,92,246,0.05));
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quote-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote-mark {
+            font-size: 5rem;
+            color: var(--accent);
+            opacity: 0.3;
+            line-height: 1;
+            font-family: Georgia, serif;
+        }
+
+        .quote-content blockquote {
+            font-size: 1.6rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--text);
+            margin: 1rem 0 1.5rem;
+        }
+
+        .quote-author {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .milestones-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before { left: 20px; }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: row;
+                padding-left: 50px;
+            }
+
+            .timeline-content { width: 100%; }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .companies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Star background -->
+<div class="stars">
+    <canvas id="starfield"></canvas>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Entrepreneur &middot; Engineer &middot; Visionary</div>
+        <h1>Elon Musk</h1>
+        <p>From PayPal to Mars &mdash; the story of one of the most ambitious innovators in human history, reshaping transportation, space exploration, artificial intelligence, and the future of humanity.</p>
+    </div>
+    <div class="scroll-indicator">
+        <span>Scroll to explore</span>
+        <div class="arrow"></div>
+    </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+    <div class="stat-item fade-up">
+        <span class="stat-number">6+</span>
+        <div class="stat-label">Companies Founded</div>
+    </div>
+    <div class="stat-item fade-up">
+        <span class="stat-number">$800B+</span>
+        <div class="stat-label">Net Worth (2025)</div>
+    </div>
+    <div class="stat-item fade-up">
+        <span class="stat-number">5M+</span>
+        <div class="stat-label">Starlink Subscribers</div>
+    </div>
+    <div class="stat-item fade-up">
+        <span class="stat-number">65%</span>
+        <div class="stat-label">Earth's Operational Satellites</div>
+    </div>
+</div>
+
+<!-- Companies -->
+<section id="companies">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="section-tag">Ventures</span>
+            <h2>Building the Future</h2>
+            <p>A portfolio of companies tackling humanity's greatest challenges</p>
+        </div>
+
+        <div class="companies-grid">
+            <div class="company-card fade-up">
+                <div class="company-icon icon-spacex">&#128640;</div>
+                <h3>SpaceX</h3>
+                <div class="role">Founder, CEO & Chief Engineer</div>
+                <p>Revolutionizing space travel with reusable rockets. SpaceX's Starship is humanity's vehicle to Mars, while Falcon 9 has become the world's most reliable launch vehicle.</p>
+                <div class="achievements">
+                    <span class="achievement-tag">Starship</span>
+                    <span class="achievement-tag">Falcon 9</span>
+                    <span class="achievement-tag">Dragon</span>
+                    <span class="achievement-tag">Mechazilla Catch</span>
+                    <span class="achievement-tag">Mars Mission</span>
+                </div>
+            </div>
+
+            <div class="company-card fade-up">
+                <div class="company-icon icon-tesla">&#9889;</div>
+                <h3>Tesla</h3>
+                <div class="role">CEO & Product Architect</div>
+                <p>Leading the electric vehicle revolution with the world's best-selling EVs, pioneering autonomous driving with FSD, and building humanoid robots with Optimus.</p>
+                <div class="achievements">
+                    <span class="achievement-tag">Model Y #1 Global</span>
+                    <span class="achievement-tag">Cybertruck</span>
+                    <span class="achievement-tag">Robotaxi</span>
+                    <span class="achievement-tag">Optimus Bot</span>
+                    <span class="achievement-tag">FSD</span>
+                </div>
+            </div>
+
+            <div class="company-card fade-up">
+                <div class="company-icon icon-starlink">&#127760;</div>
+                <h3>Starlink</h3>
+                <div class="role">SpaceX Division</div>
+                <p>Providing high-speed internet globally via a mega-constellation of satellites. With 5M+ subscribers and direct-to-cell capability, Starlink is connecting the unconnected.</p>
+                <div class="achievements">
+                    <span class="achievement-tag">5M+ Users</span>
+                    <span class="achievement-tag">Direct-to-Cell</span>
+                    <span class="achievement-tag">Global Coverage</span>
+                </div>
+            </div>
+
+            <div class="company-card fade-up">
+                <div class="company-icon icon-neuralink">&#129504;</div>
+                <h3>Neuralink</h3>
+                <div class="role">Co-Founder</div>
+                <p>Developing brain-computer interfaces that could restore movement to paralyzed patients, treat neurological disorders, and eventually enhance human cognition.</p>
+                <div class="achievements">
+                    <span class="achievement-tag">Human Trials</span>
+                    <span class="achievement-tag">BCI Implants</span>
+                    <span class="achievement-tag">Paralysis Treatment</span>
+                </div>
+            </div>
+
+            <div class="company-card fade-up">
+                <div class="company-icon icon-xai">&#129302;</div>
+                <h3>xAI</h3>
+                <div class="role">Founder</div>
+                <p>Building AI to understand the universe. Merged with SpaceX in 2026 to create AI-driven space solutions, including orbital data centers powered by solar energy.</p>
+                <div class="achievements">
+                    <span class="achievement-tag">Grok AI</span>
+                    <span class="achievement-tag">SpaceX Merger</span>
+                    <span class="achievement-tag">$1.25T Valuation</span>
+                </div>
+            </div>
+
+            <div class="company-card fade-up">
+                <div class="company-icon icon-boring">&#128423;</div>
+                <h3>The Boring Company</h3>
+                <div class="role">Founder</div>
+                <p>Solving urban traffic through underground tunnel networks. The Las Vegas Convention Center Loop showcases the potential of high-speed underground transit systems.</p>
+                <div class="achievements">
+                    <span class="achievement-tag">Vegas Loop</span>
+                    <span class="achievement-tag">Hyperloop Concept</span>
+                    <span class="achievement-tag">Urban Transit</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quote -->
+<section class="quote-section">
+    <div class="container">
+        <div class="quote-content fade-up">
+            <div class="quote-mark">&ldquo;</div>
+            <blockquote>When something is important enough, you do it even if the odds are not in your favor.</blockquote>
+            <div class="quote-author">&mdash; Elon Musk</div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline -->
+<section id="timeline">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="section-tag">Journey</span>
+            <h2>Career Timeline</h2>
+            <p>Key milestones in Elon Musk's extraordinary career</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">1995</div>
+                    <h4>Zip2 Corporation</h4>
+                    <p>Co-founded Zip2, a city guide software company, with his brother Kimbal. Sold to Compaq for $307 million in 1999.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">1999</div>
+                    <h4>X.com &rarr; PayPal</h4>
+                    <p>Founded X.com, an online bank. After merging with Confinity, it became PayPal. eBay acquired PayPal for $1.5 billion in 2002.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">2002</div>
+                    <h4>SpaceX Founded</h4>
+                    <p>Founded Space Exploration Technologies with the goal of reducing space transportation costs and enabling Mars colonization.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">2004</div>
+                    <h4>Joined Tesla Motors</h4>
+                    <p>Led Tesla's Series A funding round, investing $6.5 million. Became chairman of the board and later CEO, transforming the auto industry.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">2008</div>
+                    <h4>Falcon 1 Reaches Orbit</h4>
+                    <p>After three failures, SpaceX's Falcon 1 became the first privately-funded liquid-fuel rocket to reach orbit. Tesla delivered its first Roadster the same year.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">2015</div>
+                    <h4>First Falcon 9 Landing</h4>
+                    <p>SpaceX successfully landed a Falcon 9 first stage booster, proving orbital-class rocket reusability was possible.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">2020</div>
+                    <h4>Crew Dragon &amp; Tesla Surge</h4>
+                    <p>SpaceX launched its first crewed mission to the ISS. Tesla became the most valuable automaker in the world, joining the S&P 500.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">2022</div>
+                    <h4>Acquired Twitter (X)</h4>
+                    <p>Completed the $44 billion acquisition of Twitter, rebranding it as X with a vision to build an "everything app" for communication and payments.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h4>Starship Orbital &amp; Mechazilla Catch</h4>
+                    <p>Starship achieved orbital velocity, and SpaceX performed the first-ever booster "catch" with the Mechazilla tower &mdash; a breakthrough for full reusability.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-up">
+                <div class="timeline-content">
+                    <div class="timeline-year">2026</div>
+                    <h4>SpaceX-xAI Merger &amp; Beyond</h4>
+                    <p>SpaceX absorbed xAI, creating a vertically integrated AI + space powerhouse valued at over $1.25 trillion. Neuralink expanded human clinical trials.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Milestones -->
+<section id="milestones">
+    <div class="container">
+        <div class="section-header fade-up">
+            <span class="section-tag">Recent</span>
+            <h2>2024 &ndash; 2026 Milestones</h2>
+            <p>The latest breakthroughs across Musk's empire</p>
+        </div>
+
+        <div class="milestones-grid fade-up">
+            <div class="milestone-column">
+                <h3>2024</h3>
+                <div class="milestone-item">
+                    <span class="tag tag-spacex">SpaceX</span>
+                    <h4>Starship Orbital Flight</h4>
+                    <p>First successful orbital velocity flight of the Starship launch system.</p>
+                </div>
+                <div class="milestone-item">
+                    <span class="tag tag-spacex">SpaceX</span>
+                    <h4>Mechazilla Booster Catch</h4>
+                    <p>First-ever "catch" of a Super Heavy booster using the launch tower.</p>
+                </div>
+                <div class="milestone-item">
+                    <span class="tag tag-tesla">Tesla</span>
+                    <h4>Optimus Robot Advances</h4>
+                    <p>Enhanced dexterity and tactile sensing for sorting and handling tasks.</p>
+                </div>
+                <div class="milestone-item">
+                    <span class="tag tag-neuralink">Neuralink</span>
+                    <h4>Human BCI Trials Begin</h4>
+                    <p>Progressed brain-computer interface human trials for paralysis treatment.</p>
+                </div>
+            </div>
+
+            <div class="milestone-column">
+                <h3>2025</h3>
+                <div class="milestone-item">
+                    <span class="tag tag-tesla">Tesla</span>
+                    <h4>Model Y Best-Selling EV</h4>
+                    <p>Model Y remained the global best-selling EV with 30% delivery growth.</p>
+                </div>
+                <div class="milestone-item">
+                    <span class="tag tag-tesla">Tesla</span>
+                    <h4>Cybertruck Production</h4>
+                    <p>Full-scale Cybertruck production began alongside Cybercab announcement.</p>
+                </div>
+                <div class="milestone-item">
+                    <span class="tag tag-spacex">SpaceX</span>
+                    <h4>Starship Flight 10</h4>
+                    <p>Completed Flight 10, advancing Mars and Artemis lunar mission support.</p>
+                </div>
+                <div class="milestone-item">
+                    <span class="tag tag-xai">xAI</span>
+                    <h4>SpaceX-xAI Merger Announced</h4>
+                    <p>AI-space integration positioning for a potential $1.25 trillion IPO.</p>
+                </div>
+            </div>
+
+            <div class="milestone-column">
+                <h3>2026</h3>
+                <div class="milestone-item">
+                    <span class="tag tag-xai">xAI + SpaceX</span>
+                    <h4>AI-Space Integration</h4>
+                    <p>Orbital data centers powered by solar energy and AI-driven solutions.</p>
+                </div>
+                <div class="milestone-item">
+                    <span class="tag tag-tesla">Tesla</span>
+                    <h4>Roadster 2.0 &amp; FSD Expansion</h4>
+                    <p>New Roadster production and FSD regulatory approval push in Europe and China.</p>
+                </div>
+                <div class="milestone-item">
+                    <span class="tag tag-neuralink">Neuralink</span>
+                    <h4>Expanded Clinical Trials</h4>
+                    <p>Broader human trials for cognitive enhancement and neurological treatment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Another Quote -->
+<section class="quote-section">
+    <div class="container">
+        <div class="quote-content fade-up">
+            <div class="quote-mark">&ldquo;</div>
+            <blockquote>I think it is possible for ordinary people to choose to be extraordinary.</blockquote>
+            <div class="quote-author">&mdash; Elon Musk</div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>An overview of Elon Musk's career and accomplishments &middot; Last updated April 2026</p>
+</footer>
+
+<script>
+    // Starfield animation
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    function createStars() {
+        stars = [];
+        for (let i = 0; i < 200; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 1.5 + 0.5,
+                speed: Math.random() * 0.3 + 0.05,
+                opacity: Math.random() * 0.8 + 0.2
+            });
+        }
+    }
+
+    function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(star => {
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(148, 163, 184, ${star.opacity})`;
+            ctx.fill();
+            star.y += star.speed;
+            star.opacity += Math.sin(Date.now() * 0.001 + star.x) * 0.005;
+            star.opacity = Math.max(0.1, Math.min(0.9, star.opacity));
+            if (star.y > canvas.height) {
+                star.y = 0;
+                star.x = Math.random() * canvas.width;
+            }
+        });
+        requestAnimationFrame(drawStars);
+    }
+
+    resizeCanvas();
+    createStars();
+    drawStars();
+    window.addEventListener('resize', () => { resizeCanvas(); createStars(); });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
